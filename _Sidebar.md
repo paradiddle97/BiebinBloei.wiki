@@ -5,13 +5,13 @@
 
 ## Concept
 
-## Ontwerp
+## Design
 
-## Development
+## Techniek
 
-## Toegankelijkheid
+## Could Have
 
-## Overdracht
+## Eindresultaat
 
 
 
