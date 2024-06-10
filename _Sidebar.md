@@ -34,7 +34,7 @@
 * [🔍 Font Scale](https://github.com/N13L5A97/BiebinBloei/wiki/font-scale)
 * [🔤 Vertaal Functie](https://github.com/N13L5A97/BiebinBloei/wiki/vertaal-functige)
 * [🔊 Geluidseffecten](https://github.com/N13L5A97/BiebinBloei/wiki/geluidseffecten)
-* [Accessibility Menu](https://github.com/N13L5A97/BiebinBloei/wiki/accessibility-menu)
+* [✅ Accessibility Menu](https://github.com/N13L5A97/BiebinBloei/wiki/accessibility-menu)
 
 ## Overdracht
 * [👩🏼‍🦱 Overdracht Mariska](https://github.com/N13L5A97/BiebinBloei/wiki/overdracht-mariska)
