@@ -4,7 +4,7 @@
 * [🌿 Debriefing](https://github.com/N13L5A97/BiebinBloei/wiki/Debriefing)
 
 ## Concept
-* [💡 Het IDee](https://github.com/N13L5A97/BiebinBloei/wiki/idee)
+* [💡 Het Idee](https://github.com/N13L5A97/BiebinBloei/wiki/idee)
 * [🌸 Seizoen Animaties](https://github.com/N13L5A97/BiebinBloei/wiki/seizoen-animaties)
 * [🌧️ Weather API](https://github.com/N13L5A97/BiebinBloei/wiki/weather-api)
 * [🪴 Harry](https://github.com/N13L5A97/BiebinBloei/wiki/harry)
