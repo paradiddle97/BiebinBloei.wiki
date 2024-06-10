@@ -1,4 +1,4 @@
-# HTML Structuur 
+# HTML / CSS 
 
 Voor het bouwen van de pagina's gebruiken we liquid.js. Hierin kun je een layout, components en partials bouwen en deze hergebruiken. Ook de css hebben we samengevoegd in een globaal bestand zodat het overzichtelijk blijft en alles makkelijk aan te passen is. 
 
@@ -155,3 +155,174 @@ Scripts in de front-end kunnen voor chaos zorgen in de layout. Daarom is het han
 <script type="text/javascript" src="/js/sun-moon-hover.js"></script>
 <script type="text/javascript" src={{ weatherScript }}></script>
 ```
+## Global CSS
+
+Om de chaos te beperken is het handig om een global css te hebben om alle globale styling in te zetten en css van andere componenten en partials in te importeren. Dit is makkelijk als er losse onderdelen aangepast moeten worden. Die kunnen op deze manier makkelijk terug gevonden worden. Bovenin worden alle losse bestanden geïmporteerd en daaronder de fonts.
+
+
+```css
+@import 'header.css';
+@import 'footer.css';
+@import 'button.css';
+@import 'card.css';
+@import 'agenda.css';
+@import 'scroll-bar.css';
+@import 'google-translate-button.css';
+@import 'buurtcampus.css';
+@import 'transparent-card-test.css';
+@import 'partners.css';
+@import 'image-slider.css';
+@import 'stekjes.css';
+@import 'link-block.css';
+@import 'hero.css';
+@import 'page-transition.css';
+
+/* import poppins black and medium */
+
+@font-face {
+	font-family: 'Poppins Medium';
+	src: url(../fonts/Poppins-Medium.ttf);
+	type: truetype;
+}
+
+@font-face {
+	font-family: 'Poppins Black';
+	src: url(../fonts/Poppins-Black.ttf);
+	type: truetype;
+}
+
+@font-face {
+	font-family: 'Poppins Bold';
+	src: url(../fonts/Poppins-Bold.ttf);
+	type: truetype;
+}
+```
+
+Het is handig om variabelen te gebruiken voor terugkerende waardes, zo kunnen deze makkelijk op een overzichtelijke plek worden aangepast. 
+
+```css
+:root {
+	--v-padding-small: 2rem;
+	--v-padding-medium: 4rem;
+	--v-padding-large: 10rem;
+
+	--h-padding-small: 2rem;
+	--h-padding-medium: 4rem;
+	--h-padding-large: 10rem;
+
+	--margin-small: 2rem;
+	--margin-medium: 4rem;
+	--margin-large: 6rem;
+
+	--font-size-paragraph: clamp(1rem, 2vw, 1.2rem);
+	--font-size-headings: clamp(3rem, 8vw ,8rem);
+
+	--font-family-headings: 'Poppins Black', sans-serif;
+	--font-family-alternative: 'Poppins Bold', sans-serif;
+	--font-family-text: 'Poppins Medium', sans-serif;
+
+	--primary-color: #3C593E;
+	--secondary-color: #F9E9C2;
+	--tertiary-color: #FF9A41;
+	--quaternary-color: #491B02;
+
+	--background-color: #fff;
+	--leaf-image: url(../images/zomer-blad.svg);
+	--leaf-pattern: url(../images/summer-pattern.svg);
+}
+
+.spring {
+	--primary-color: #265010;
+	--secondary-color: #F7FFC3;
+	--tertiary-color: #D4EF31;
+	--quaternary-color: #261E00;
+	--leaf-image: url(../images/lente-blad.svg);
+	--leaf-pattern: url(../images/spring-pattern.svg);
+}
+
+.summer {
+	--primary-color: #2B4021;
+	--secondary-color: #FFDEF0;
+	--tertiary-color: #FA89B9;
+	--quaternary-color: #1F000D;
+	--leaf-image: url(../images/zomer-blad.svg);
+	--leaf-pattern: url(../images/summer-pattern.svg);
+}
+
+.fall {
+	--primary-color: #3C593E;
+	--secondary-color: #F9E9C2;
+	--tertiary-color: #FF8D06;
+	--quaternary-color: #491B02;
+	--leaf-image: url(../images/herfst-blad.svg);
+	--leaf-pattern: url(../images/fall-pattern.svg);
+}
+
+.winter {
+	--primary-color: #304849;
+	--secondary-color: #E5EFFF;
+	--tertiary-color: #A9A2F9;
+	--quaternary-color: #03002B;
+	--leaf-image: url(../images/winter-blad.svg);
+	--leaf-pattern: url(../images/winter-pattern.svg);
+}
+```
+
+In het global.css wordt voornamelijk styling geplaatst die voor elke pagina van toepassing is. In dit geval  gaat dat vooral om headings, kleuren, de main section en de body. Zo blijft een website consistent in zijn design.
+
+```css
+html{
+	background-color: black;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background-color: var(--background-color);
+	font-family: var(--font-family-text);
+	font-size: var(--font-size-paragraph);
+	z-index: 1;
+}
+
+main {
+	display: flex;
+	flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6{
+	font-family: var(--font-family-headings);
+	line-height: 1.1;
+}
+
+h1{
+	font-size: var(--font-size-headings);
+}
+
+h2{
+	font-size: calc(var(--font-size-headings) * 0.8);
+	margin-bottom: .8em;
+}
+
+h2.smaller{
+	font-size: calc(var(--font-size-headings) * 0.4);
+}
+
+h3{
+	font-size: calc(var(--font-size-headings) * 0.3);
+}
+
+p{
+	max-width: 75ch;
+	margin: 1rem 0;
+}
+
+.email,
+.tel {
+		white-space: nowrap;
+	}
+```
+
