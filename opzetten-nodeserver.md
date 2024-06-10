@@ -1,8 +1,43 @@
 # Opzetten van de App (website)
 
-Om de website te maken hadden we een node server nodig. Dit heeft een aantal stappen nodig, waaronder het installeren van tiny http en liquid.js, een mappen structuur maken en routes klaarzetten.
+Voor het opzetten van de nodeserver moet het volgende commando worden uitgevoerd:
+```sh
+npm install
+```
+
+Door dit commando uit te voeren worden alle benodigde/vereiste packages voor de nodeserver geïnstalleerd. De packages die worden geïnstalleerd staan gespecificeerd in packages.json en worden geïnstalleerd in de folder node_modules. Hieronder is een lijst te vinden met alle packages die geïnstalleerd worden:
+- @tinyhttp/dotenv
+    - dotenv wordt gebruikt om .env bestanden in te kunnen laden. Dit soort bestanden worden gebruikt om waardes, zoals wachtwoorden of API-keys, te kunnen opslaan zonder dat deze zichtbaar zijn in bijvoorbeeld de GitHub repository.
+- @tinyhttp/app
+    - Deze package
+- @tinyhttp/logger
+    - ff
+- liquidjs
+    - LiquidJS wordt gebruikt voor het dynamisch renderen van alle pagina's op basis van een basis template, partials (onderdelen) en templates per individuele pagina. LiquidJS werkt op basis van JavaScript en dit maakt het mogelijk om vanuit index.js waardes mee te geven die op een gespecificeerde positie worden gezet. Denk hierbij aan een dynamische titel.
+- serveStatic
+    - Dit is een package dat wordt gebruikt om het mogelijk te maken dat bestanden die client-side moeten worden geladen, zoals JavaScript scripts, worden meegestuurd naar de client vanuit de server. Dit soort bestanden staan allemaal in de folder /src. Om serveStatic werkend te krijgen zijn de packages path en url nodig.
+- path
+    - path wordt
+- url
+    - ff
+
+
+
+Na de installatie kunnen de packages gebruikt worden in het script index.js, vanuit waar de nodeserver wordt opgestart a.d.h.v. het volgende commando:
+```sh
+node index.js
+
+nodemon index.js
+```
 
 ## Installeren
+
+De node server kan worden opgezet door in het gedownloade folder het volgende commando uit te voeren:
+```sh
+npm install
+```
+
+Met dit commando worden alle benodigde packages die in het bestand packages.json als node_mobules geïnstalleerd.
 
 Om te beginnen moeten we tiny http installeren. Dit is een framework voor Node.js geschreven in TypeScript.  Dat doen we als volgt:
 
