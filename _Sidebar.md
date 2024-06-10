@@ -28,13 +28,12 @@
 * [🍃 Page Transitions](https://github.com/N13L5A97/BiebinBloei/wiki/page-transitions-techniek)
 * [🪴 Harry](https://github.com/N13L5A97/BiebinBloei/wiki/harry-techniek)
 * [🗺️ Navigatie](https://github.com/N13L5A97/BiebinBloei/wiki/navigatie)
-
-
-## Could Have
 * [🔍 Font Scale](https://github.com/N13L5A97/BiebinBloei/wiki/font-scale)
 * [🔤 Vertaal Functie](https://github.com/N13L5A97/BiebinBloei/wiki/vertaal-functige)
-* [🔊 Geluidseffecten](https://github.com/N13L5A97/BiebinBloei/wiki/geluidseffecten)
 * [✅ Accessibility Menu](https://github.com/N13L5A97/BiebinBloei/wiki/accessibility-menu)
+
+## Could Have
+* [🔊 Geluidseffecten](https://github.com/N13L5A97/BiebinBloei/wiki/geluidseffecten)
 
 ## Overdracht
 * [👩🏼‍🦱 Overdracht Mariska](https://github.com/N13L5A97/BiebinBloei/wiki/overdracht-mariska)
