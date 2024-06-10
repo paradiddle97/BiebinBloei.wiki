@@ -40,6 +40,7 @@
 * [💻 Overdracht FDND](https://github.com/N13L5A97/BiebinBloei/wiki/overdracht-fdnd)
 
 ## Bronnen
-
+* [⚛️ tiny http](https://tinyhttp.v1rtl.site/docs/getting-started.html)
+* [💧 liquid.js](https://liquidjs.com/tutorials/setup.html#LiquidJS-in-Node-js)
 
 
