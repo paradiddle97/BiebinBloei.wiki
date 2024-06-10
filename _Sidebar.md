@@ -42,5 +42,6 @@
 ## Bronnen
 * [⚛️ tiny http](https://tinyhttp.v1rtl.site/docs/getting-started.html)
 * [💧 liquid.js](https://liquidjs.com/tutorials/setup.html#LiquidJS-in-Node-js)
+* [🖌️ Figma Design](https://www.figma.com/design/LzqERL2DPlqiWDZx4Qn86d/Bieb-%26-Bloei?node-id=0-1&t=ZQGFOnufMSJLoqCV-1)
 
 
