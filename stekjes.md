@@ -21,7 +21,7 @@ app.get('/stekjes', async (req, res) => {
 
 ## Stekjes Data
 
-De stekjes data 
+De stekjes data is als volgt opgebouwd. Met toegankelijkheid in gedachten is er ook een aria-label toegevoegd om de knop duidelijker te maken voor screenreaders.
 
 ```js
 export const stekjesData = [
@@ -36,3 +36,5 @@ export const stekjesData = [
 	},
 ]
 ```
+
+ 
