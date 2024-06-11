@@ -23,13 +23,14 @@
 * [🔧 Opzetten Node Server](https://github.com/N13L5A97/BiebinBloei/wiki/opzetten-nodeserver)
 * [🧱 HTML Structuur](https://github.com/N13L5A97/BiebinBloei/wiki/html-structuur)
 * [📷 Image Slider](https://github.com/N13L5A97/BiebinBloei/wiki/image-slider)
+* [🏠 Homepage](https://github.com/N13L5A97/BiebinBloei/wiki/homepage)
+* [🌿 Stekjes Pagina](https://github.com/N13L5A97/BiebinBloei/wiki/stekjes)
+* [🌱 Stekjes Detail](https://github.com/N13L5A97/BiebinBloei/wiki/stekjes-detail)
+
 * [✨ Animaties](https://github.com/N13L5A97/BiebinBloei/wiki/animatie-techniek)
 * [🌧️ Weather API](https://github.com/N13L5A97/BiebinBloei/wiki/weather-api-techniek)
 * [🍃 Page Transitions](https://github.com/N13L5A97/BiebinBloei/wiki/page-transitions-techniek)
-* [🪴 Harry](https://github.com/N13L5A97/BiebinBloei/wiki/harry-techniek)
 * [🗺️ Navigatie](https://github.com/N13L5A97/BiebinBloei/wiki/navigatie)
-* [🔍 Font Scale](https://github.com/N13L5A97/BiebinBloei/wiki/font-scale)
-* [🔤 Vertaal Functie](https://github.com/N13L5A97/BiebinBloei/wiki/vertaal-functige)
 * [✅ Accessibility Menu](https://github.com/N13L5A97/BiebinBloei/wiki/accessibility-menu)
 
 ## Could Have
