@@ -51,6 +51,10 @@ Partials zijn grote onderdelen die vaker terug komen op de website. Door er een 
 ### Header
 
 De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook nog alle andere links aan de andere kant van de header. Eigenlijk een doorsnee header die je normaal ook ziet. Hieronder zie je hoe de header is opgebouwd in code. In het begin van de site is de header nog transparant aangezien dat mooier is naar mate de gebruiker naar beneden scrolt krijgt de header een background-color dit om de leesbaarheid van de links te garanderen. 
+
+<img width="1785" alt="Scherm­afbeelding 2024-06-17 om 22 42 23" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/460e2a39-7ddd-4137-9e44-250e0956e750">
+<img width="1786" alt="Scherm­afbeelding 2024-06-17 om 22 44 26" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/f5bd377e-c4f9-4977-a4dc-306aa4dcd5ce">
+
 ```html
   <header>
     <nav>
@@ -75,7 +79,7 @@ De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook n
     </nav>
   </header>
 ```
-* Hamburger menu
+*Hamburger menu*
 Deze header heeft daarbij nog meerdere functies. Een daarvan is ook heel gebruikelijk en is bedoeld voor de responsiveness van de website. Dat is namelijk dat bij een bepaalde breedte de links verdwijnen en terecht komen in een Hamburger menu.
 
 Hoe dit in zijn werking gaat is als volgt. In de header zit een nav met daarin een lijst van linkjes. Wanneer het scherm een bepaalde breedte heeft wordt de nav buiten het scherm verplaats. Aangezien er ook styling op de header staat blijft er dus een balk staan. Ook komt er tegelijkertijd een button tevoorschijn, het hamburger icoontje. Als er op het hamburger icoontje wordt gedrukt wordt er een classlist op de nav gezet waardoor deze weer in beeld verschijnt. 
@@ -93,8 +97,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 ```
+<img width="705" alt="Scherm­afbeelding 2024-06-17 om 22 45 28" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/e08216c9-db69-488a-af37-d62383de2948">
 
-* Hide on scroll
+<img width="705" alt="Scherm­afbeelding 2024-06-17 om 22 45 39" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/8fc9556d-3ba2-45ee-b685-1c9a9b408072">
+
+*Hide on scroll*
 Ook hebben wij bedacht dat wanneer de gebruiker naar beneden scrolt de header uit beeld verdwijnt. Als iemand toch bezig is om de site te bekijken heeft de gebruiker niet perse direct de navigatie nodig. Zo heeft de gebruiker de volledige hoogte van het scherm om de site te bekijken. Wanneer de gebruiker weer naar boven scrolt komt de header weer in beeld.
 
 ```javascript
