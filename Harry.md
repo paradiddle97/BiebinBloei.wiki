@@ -113,6 +113,21 @@ function checkVoeding(plantenTips){
 }
 ```
 ### Meer mogelijkheden
+Uiteraard zijn er talloze mogelijkheden om tips over te geven wat betreft de plant. Voor ons project hebben wij in ons optiek de belangrijkste opties meegenomen. Dit zouden nog eventueel andere mogelijkheden kunnen zijn:
+
+**Stekjes**
+* Wanneer te stekken
+* Hoe te stekken
+* Water geven/regen
+
+**Zaden planten**
+* Wanneer het planten van zaden
+* Water geven
+* Voeding
+* Omgeving
+
+En zo zouden er nog wel meer tips kunnen zijn.
+
 
 ## Harry
 
