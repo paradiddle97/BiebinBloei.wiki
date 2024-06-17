@@ -128,15 +128,90 @@ Uiteraard zijn er talloze mogelijkheden om tips over te geven wat betreft de pla
 
 En zo zouden er nog wel meer tips kunnen zijn.
 
-
 ## Harry
+Toen we eenmaal wisten dat er een tips functie in de site zou gaan komen hebben we inspiratie gezocht op internet om vervolgens eenzelfde figuur te ontwikkelen. Met behulp van illustrator is Harry gemaakt, met daarbij zijn emoties en andere toevoegingen. Harry en al zijn lagen zijn geëxporteerd als SVG. Al deze lagen moeten tijdens het exporteren zichtbaar zijn. Je krijgt dan een hele gekke SVG, maar met behulp van CSS kan je uitzetten wat je niet wilt laten zien met behulp van opacity. 
+
+```css
+.harry {
+    .fluit, .sip, .dorst, .blij, .neutraal-2, .gek, .sangry, .neutraal, .bril, .sombrero, .sjaal, .billen{
+        opacity: 0;    
+    }
+```
+
+
 
 ### Emoties
+Als je gebruik maakt van data-attributen kun je vervolgens de juiste paths van de SVG aanzetten, hierdoor kun je bepalen hoe Harry op het scherm getoond wordt. Zie hier enkele voorbeelden van de code om Harry een andere emotie te geven.
+```css
+.harry[data-mood="neutraal"]{
+    .neutraal-2{
+        opacity: 1;
+    }
+
+    .neutraal{
+        opacity: 1;
+    }
+
+    .arm_r {
+        animation: wave 20s infinite;
+    }
+}
+
+.harry[data-mood="blij"]{
+    .blij{
+        opacity: 1;
+    }
+
+    .neutraal{
+        opacity: 1;
+    }
+
+    .arm_r {
+        animation: wave 20s infinite;
+    }
+}
+```
+Dat komt er dan als volgt uit te zien.
+
+<img width="123" alt="Scherm­afbeelding 2024-05-31 om 16 39 44" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/80d9fb17-505e-462f-9489-6212a507b197">
+<img width="124" alt="Scherm­afbeelding 2024-05-31 om 16 32 16" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/704c55b3-f102-4b97-b698-cbb8ed7610f3">
 
 ### Toevoegingen
+Voor de toevoegingen van Harry wordt hetzelfde principe gebruikt, maar omdat deze toevoegingen gepaard kunnen gaan met emoties, is er een extra data-attribute aangemaakt om zo deze twee opties te combineren.
+
+```css
+.harry[data-environment="zonnig"]{
+    .sombrero{
+        opacity: 1;
+    }
+    .plant{
+        opacity: 0;
+    }
+}
+
+.harry[data-environment="koud"]{
+    .sjaal{
+        opacity: 1;
+    }
+    .mond{
+        opacity: 0;
+    }
+}
+
+.harry[data-environment="fel"]{
+    .bril{
+        opacity: 1;
+    }
+}
+```
+<img width="267" alt="Scherm­afbeelding 2024-06-14 om 15 35 16" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/c1f81bc8-607b-4973-859a-0f97fae81477">
 
 ### Animaties
+Harry heeft ook verschillende animatie gekregen ook deze worden door middel van data-attributen meegegeven aan de SVG. Zo trilt Harry als hij boos is, snikt hij als die verdrietig is en gaat hij twerken als er een webpagina niet bestaat. 
 
 ### Error handling
+Zoals hierboven beschreven heeft Harry dus meerdere animaties deze zijn te zien op de error handling pagina's. Hiermee zorgt Harry ook voor hulp wanneer er iets fout is gegaan en verwijst de gebruiker door naar een bruikbare pagina.
+<img width="600" alt="Scherm­afbeelding 2024-06-17 om 20 37 07" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/7e1674d0-15a4-49b7-a7b5-8bf159cb521a">
+<img width="600" alt="Scherm­afbeelding 2024-06-17 om 20 36 56" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/a24d07b1-8d5a-4f3a-8789-3751f373ac80">
 
 
