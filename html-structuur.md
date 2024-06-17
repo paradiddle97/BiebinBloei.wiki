@@ -50,8 +50,7 @@ Partials zijn grote onderdelen die vaker terug komen op de website. Door er een 
 
 ### Header
 
-> LARS UITLEGGEN HOE GEBOUWD
-
+De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook nog alle andere links aan de andere kant van de header. Eigenlijk een doorsnee header die je normaal ook ziet. Hieronder zie je hoe de header is opgebouwd in code. In het begin van de site is de header nog transparant aangezien dat mooier is naar mate de gebruiker naar beneden scrolt krijgt de header een background-color dit om de leesbaarheid van de links te garanderen. 
 ```html
   <header>
     <nav>
@@ -75,8 +74,53 @@ Partials zijn grote onderdelen die vaker terug komen op de website. Door er een 
       </ul>
     </nav>
   </header>
-
 ```
+* Hamburger menu
+Deze header heeft daarbij nog meerdere functies. Een daarvan is ook heel gebruikelijk en is bedoeld voor de responsiveness van de website. Dat is namelijk dat bij een bepaalde breedte de links verdwijnen en terecht komen in een Hamburger menu.
+
+Hoe dit in zijn werking gaat is als volgt. In de header zit een nav met daarin een lijst van linkjes. Wanneer het scherm een bepaalde breedte heeft wordt de nav buiten het scherm verplaats. Aangezien er ook styling op de header staat blijft er dus een balk staan. Ook komt er tegelijkertijd een button tevoorschijn, het hamburger icoontje. Als er op het hamburger icoontje wordt gedrukt wordt er een classlist op de nav gezet waardoor deze weer in beeld verschijnt. 
+
+```javascript
+// Open/close hamburgermenu
+document.addEventListener("DOMContentLoaded", function () {
+    const menuButton = document.querySelector("header nav button");
+    menuButton.addEventListener("click", menuOpenen);
+
+    function menuOpenen() {
+        const deHeader = document.querySelector("header");
+        deHeader.classList.toggle("menuOpen");
+    }
+
+});
+```
+
+* Hide on scroll
+Ook hebben wij bedacht dat wanneer de gebruiker naar beneden scrolt de header uit beeld verdwijnt. Als iemand toch bezig is om de site te bekijken heeft de gebruiker niet perse direct de navigatie nodig. Zo heeft de gebruiker de volledige hoogte van het scherm om de site te bekijken. Wanneer de gebruiker weer naar boven scrolt komt de header weer in beeld.
+
+```javascript
+// Show/hide header on scroll
+const isReduced = window.matchMedia(`(prefers-reduced-motion: reduce)`) === true || window.matchMedia(`(prefers-reduced-motion: reduce)`).matches === true;
+let prevScrollPos = window.scrollY;
+const minWidth = 768;
+
+function handleScroll() {
+    let currentScrollPos = window.scrollY;
+    if (window.innerWidth >= minWidth) {
+        if (prevScrollPos < currentScrollPos) {
+            document.querySelector("header").style.top = "-6rem";
+        } else {
+            document.querySelector("header").style.top = "0";
+        }
+    }
+    prevScrollPos = currentScrollPos;
+}
+
+if (isReduced === false) {
+    window.onscroll = handleScroll;
+    window.onresize = handleScroll;
+}
+```
+
 
 ### Footer
 
