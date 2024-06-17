@@ -1,15 +1,114 @@
-# Plantentips aan de hand van het weer
+# Plantentips aan de hand van het weer en het seizoen
+Bij de beginfase van dit project, waren we voornamelijk in eerste instantie gefocust op de site levendig maken aan de hand van de seizoenen en het weer. In de gesprekken met Cyd ontstond ook het idee om de gebruikers tuinier tips te geven. Met dit idee zijn wij aan de haal gegaan als groep en kwamen tot de conclusie, dat de gebruiker aan de hand van het weer en het tijd van het jaar tips kan krijgen over de planten. Alleen op welke manier lever je deze tips aan de gebruiker. In principe zou je simpelweg alleen de tips kunnen laten zien aan de gebruiker wanneer deze op de plantenpagina is. Wij verzonnen het idee om daar een figuurtje aan te linken. Zo ontstond Harry (pot(ter)), het stekje die de mensen helpt aan de hand van het weer en het seizoen.
 
 ## Plantentips
+Het geven van de tips is aan de ene kant wel lastig, aangezien we de weather api gebruiken deze is natuurlijk gebaseerd op het klimaat buiten en in principe zijn de stekjes die het buurthuis heeft allemaal binnenstekjes. De meeste planten gaan dus nooit naar buiten. Dit geeft an sich niet want Harry wordt het figuurtje van de website en zal je dus op meerdere pagina's tegenkomen. Daarnaast geeft Harry alsnog handige tips over de planten. De tips die gegeven worden zijn handgeschreven en komen uit een JSON bestand. 
+```javascript
+export const plantenTips = {
+	voeding:{
+		geven: "Geef me alsjeblieft een keer per maand wat plantenvoeding. Ook ik heb mijn vitamientjes nodig!",
+	},	
 
-### Bewolking
+	zonlicht: {
+		veel: "Hey hallo, mag ik even bijbruinen? Ik ben dol op zonlicht!",
+		gemiddeld: "Ik hou van een beetje zonlicht, maar niet direct, dat is me te fel!",
+		weinig: "Aaah wat fel! Ik hou van schaduw!",
+	},
+
+	bewolkt:{
+		veel: "Eindelijk een dagje geen zon! Ik hou van bewolking.",
+		gemiddeld: "Bewolkt of zonnig, ik vind het allemaal prima!",
+		weinig: "Bleh, ik hou niet van bewolking. Geef mij maar zon!",
+	},
+
+	water: {
+		veel: "Ik drink er op los! Vergeet me geen water te geven.",
+		gemiddeld: "Hé, ik ben geen cactus! ik hou van een watertje op z'n tijd.",
+		weinig: "Ik ben een beetje een droogkloot, ik hou van weinig water.",
+	},
+
+	temperatuur: {
+		hoog: "Dit is me te heet! Mag het aub wat koeler?",
+		gemiddeld: "Deze temperatuur is perfect voor mij!",
+		laag: "Brrr, ik heb het koud! Mag ik naar binnen?"
+	}
+}
+```
+Hieronder zie je voor de belangrijkste omstandigheden hoe de functie is opgezet aan de hand van de data uit de weather api. Met behulp van die dat linken wij de tips aan deze omstandigheden/voorwaarden om zo de gebruiker te voorzien van de tips.
 
 ### Temperatuur
+```javascript
+function checkTemp(data, plantjesData, plantenTips){
+    console.log(plantjesData)
+    
 
-### Zonlicht
+    if (data.current.temp_c >= plantjesData.minTemp & data.current.temp_c <= plantjesData.maxTemp){
+        
+        let temperatuur = plantenTips.temperatuur.gemiddeld;
+        return temperatuur; 
+    }  
+    
+    else if (data.current.temp_c <= plantjesData.minTemp){
 
+        let temperatuur = plantenTips.temperatuur.laag;
+        return temperatuur; 
+    }  
+
+    else if (data.current.temp_c >= plantjesData.maxTemp){
+
+        let temperatuur = plantenTips.temperatuur.hoog;
+        return temperatuur; 
+    }  
+}
+```
+### Zonlicht & bewolking
+```javascript
+function checkSunny(data, plantjesData, plantenTips){
+    if (data.current.condition.text == "Sunny" || data.current.condition.text == "Partly cloudy" && plantjesData.sunlightAmount == "veel"){
+        
+        let zonlicht = plantenTips.zonlicht.veel
+        return zonlicht;
+    } 
+    else if (data.current.condition.text == "Sunny" || data.current.condition.text == "Partly cloudy" && plantjesData.sunlightAmount == "gemiddeld"){
+        
+        let zonlicht = plantenTips.zonlicht.gemiddeld
+        return zonlicht;
+    } 
+    else if (data.current.condition.text == "Sunny" || data.current.condition.text == "Partly cloudy" && plantjesData.sunlightAmount == "weinig"){
+        
+        let zonlicht = plantenTips.zonlicht.weinig
+        return zonlicht;
+    } 
+    else if (data.current.condition.text == "Cloudy" || data.current.condition.text == "Overcast" && plantjesData.sunlightAmount == "veel"){
+        
+        let zonlicht = plantenTips.bewolkt.weinig;
+        return zonlicht;
+    } 
+    else if (data.current.condition.text == "Cloudy" || data.current.condition.text == "Overcast" && plantjesData.sunlightAmount == "gemiddeld"){
+        
+        let zonlicht = plantenTips.bewolkt.gemiddeld;
+        return zonlicht;
+    } 
+    else if (data.current.condition.text == "Cloudy" || data.current.condition.text == "Overcast" && plantjesData.sunlightAmount == "weinig"){
+        
+        let zonlicht = plantenTips.bewolkt.veel;
+        return zonlicht;
+    }
+}
+```
 ### Voeding
+```javascript
+function checkVoeding(plantenTips){
+    const currentDate = new Date();
+    const beginspring = new Date(currentDate.getFullYear(), 2, 21);
+    const endsummer = new Date(currentDate.getFullYear(), 8, 23);
 
+    if (currentDate >= beginspring && currentDate <= endsummer){
+    let voeding = plantenTips.voeding.geven;
+    return voeding;
+    } 
+}
+```
 ### Meer mogelijkheden
 
 ## Harry
