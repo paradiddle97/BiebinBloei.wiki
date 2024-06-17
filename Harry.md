@@ -99,7 +99,7 @@ function checkSunny(data, plantjesData, plantenTips){
 }
 ```
 ### Voeding
-De planten hebben natuurlijk ook voeding nodig. Bijna voor elke plant geldt dat ze vanaf het voorjaar de eerste 6 maanden voeding nodig hebben om zo goed mogelijk te groeien.
+De planten hebben natuurlijk ook voeding nodig. Bijna voor elke plant geldt dat ze vanaf het voorjaar de eerste 6 maanden voeding nodig hebben om zo goed mogelijk te groeien. Door deze functie krijgt de gebruiker gedurende deze 6 maanden de tip om de planten voeding te geven.
 ```javascript
 function checkVoeding(plantenTips){
     const currentDate = new Date();
