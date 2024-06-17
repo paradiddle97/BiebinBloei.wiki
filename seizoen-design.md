@@ -1,10 +1,13 @@
-# Mariska's wens
+# Seizoen design
 
-Mariska had met ons gedeeld dat ze animaties wilde hebben voor de website. In eerste instantie ging het om animaties voor de seizoenen, maar wij hebben dit ook gekoppeld aan het weer, omdat het weer ook veel te maken heeft met welk seizoen het is. Mariska vond dit ook heel leuk. We zijn begonnen met het maken van standaard weersomstandigheden zoals regen en sneeuw. Qua seizoen animaties hadden we ook gekeken naar een bloesem animatie. 
+De opdrachtgever wilde een website die gebonden is aan de seizoenen. Dit wilde de opdrachtgever origineel met animaties, maar uiteindelijk werd het idee dat het hele ontwerp van de website zou veranderen per seizoen. Dit vond Mariska een heel leuk idee. FDND had al een design gemaakt voor de website. 
+Er is vanuit dit design verder gewerkt. Er zijn van het originele design nog 3 variaties gemaakt, zodat er voor elk seizoen één variatie is.
 
-![](https://www.notion.so/Productbio-Meesterproef-862508af6c48456d882ed89ebaaf729a?pvs=4#22964c707b994bc283b9122d00b37c03)
+afbeelding
 
-![](https://www.notion.so/Productbio-Meesterproef-862508af6c48456d882ed89ebaaf729a?pvs=4#c7142dec61c7451e9f16b4cef03e92d6)
+In het originele design wordt er een blad gebruikt in het design. Dit blad wordt per seizoen ook aangepast. 
 
-Uiteindelijk hebben we een lijstje gemaakt met animaties die we nog wilden realiseren. Hierbij zijn er een aantal momenten geweest waarbij we niet zeker wisten welke kant we op wilden met de animaties, meer hierover in het design en technische gedeelde over de aniamties van de design rationale.
+Mariska had ook gedeeld dat ze animaties wilde hebben voor de website. In eerste instantie ging het om animaties voor de seizoenen, maar dit is later gekoppeld aan het weer, omdat het weer ook veel te maken heeft met welk seizoen het is. Mariska was hier heel enthousiast over. Standaard weersomstandigheden werden als eerste gemaakt, zoals regen en sneeuw. Qua seizoen animaties werd er als eerste gekeken naar bloesem animaties.
+
+Uiteindelijk hebben we een lijstje gemaakt met animaties die nog gerealiseerd moesten worden. Hierbij zijn er een aantal momenten geweest waarbij we niet zeker wisten welke kant we op wilden met de animaties, meer hierover in het design en technische gedeelde over de animaties van de design rationale.
 
