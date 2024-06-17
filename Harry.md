@@ -37,6 +37,7 @@ export const plantenTips = {
 Hieronder zie je voor de belangrijkste omstandigheden hoe de functie is opgezet aan de hand van de data uit de weather api. Met behulp van die dat linken wij de tips aan deze omstandigheden/voorwaarden om zo de gebruiker te voorzien van de tips.
 
 ### Temperatuur
+Mochten de planten toch buiten neergezet zijn, dan is het fijn om te weten of daar nu het geschikte weer voor is. In deze functie wordt gekeken naar de temperatuur waarin de plant zich floreert en deze wordt vergeleken met de buitentemperatuur. Valt deze binnen de ideale temperaturen krijgt de gebruiker de mededeling dat de temperatuur goed is, anders wordt er aangegeven om eventueel de plant naar binnen te halen.
 ```javascript
 function checkTemp(data, plantjesData, plantenTips){
     console.log(plantjesData)
@@ -62,6 +63,7 @@ function checkTemp(data, plantjesData, plantenTips){
 }
 ```
 ### Zonlicht & bewolking
+Deze functie is geschikt voor zowel buiten als binnenplanten. Sommige planten zijn namelijk gebaat bij zonlicht en andere daarentegen weer totaal niet, ook is er nog een middenweg. Aan de hand van of het zonnig is of bewolkt krijgt de gebruiker tips of dat je plant wel op de ideale plek staat.
 ```javascript
 function checkSunny(data, plantjesData, plantenTips){
     if (data.current.condition.text == "Sunny" || data.current.condition.text == "Partly cloudy" && plantjesData.sunlightAmount == "veel"){
@@ -97,6 +99,7 @@ function checkSunny(data, plantjesData, plantenTips){
 }
 ```
 ### Voeding
+De planten hebben natuurlijk ook voeding nodig. Bijna voor elke plant geldt dat ze vanaf het voorjaar de eerste 6 maanden voeding nodig hebben om zo goed mogelijk te groeien.
 ```javascript
 function checkVoeding(plantenTips){
     const currentDate = new Date();
