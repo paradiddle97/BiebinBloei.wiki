@@ -2,15 +2,24 @@
 
 ## Plantentips
 
-## Bewolking
+### Bewolking
 
-## Temperatuur
+### Temperatuur
 
-## Zonlicht
+### Zonlicht
 
-## Voeding
+### Voeding
 
-## Meer mogelijkheden
+### Meer mogelijkheden
 
+## Harry
+
+### Emoties
+
+### Toevoegingen
+
+### Animaties
+
+### Error handling
 
 
