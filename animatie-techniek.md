@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
 ```
 # Uitleg andere animaties
 ## sneeuw
-De sneeuw animatie is hetzelfde als de regen, alleen is de styling van elk vlokje net anders. Ook is het tempo veel lager dan bij de regen. Dat wordt in de Javascript bepaald. 
+De sneeuw animatie is hetzelfde als de regen, alleen is de styling van elk vlokje net anders. Ook is het tempo veel lager dan bij de regen. Dit wordt in Javascript bepaald. 
 ```CSS
 .vlok {
     position: absolute;
@@ -86,14 +86,104 @@ vlok.style.animationDelay = `${Math.random() * 3}s`;
 vlok.style.opacity = `${Math.random() * 1}`;
 ```
 ## hagel
+De hagel animatie os kleiner dan de sneeuw, gaat vrij snel naar beneden en de animatie is zodanig aangepast dat de hagel nog een stukje na stuitert. Ook hier worden de willekeurige attributen bepaald door Javascript. 
 ```CSS
+.druppelHagel {
+    position: absolute;
+    bottom: 100%;
+    width: 5px;
+    height: 5px;
+    background: white;
+    opacity: 0.5;
+    animation: bounces cubic-bezier(.5,.56,.97,.58) infinite;
+    transform: rotate(20deg);
+}
+
+/* vallen van de hagel */
+
+@keyframes bounces {
+    0%{
+        transform: translateY(0vh) translateX(0em) rotate(20deg);
+    }
+    50%{
+        transform: translateY(100vh) translateX(-10em) rotate(20deg);
+    }
+    70%{
+        transform: translateY(80vh) translateX(-20em) rotate(-60deg);
+    }
+    90%{
+        transform: translateY(100vh) translateX(-30em) rotate(-60deg);
+    }
+    95%{
+        transform: translateY(95vh) translateX(-35em) rotate(-80deg);
+    }
+    100%{
+        transform: translateY(100vh) translateX(-40em) rotate(-80deg);
+    }
+}
 ```
 ## mist & wolken
+Voor de mist en wolken animatie is er een SVG filter aan de html toegevoegd om het effect te kunnen creëren die nodig is om een realistische wolk te maken.
 ```html
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+      <defs>
+        <filter id="blurFilter">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 19 -9"
+            result="goo"
+          />
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="mist"></div>
+  </body>
 ```
+De filter wordt in CSS aangebracht aan de div die niet met Javascript wordt aangemaakt, maar die al in de html staat. De div die wél wordt aangemaakt in Javascript heeft een clip-path om de vorm van een wolk na te bootsen, dankzij het SVG filter wordt de vorm realistisch gemaakt. De wolken worden op dezelfde manier gemaakt. Alleen is de positie, de grootte en de vervaging anders.
 ```CSS
+.dampje {
+    position: absolute;
+    width: 50em;
+    height: 5em;
+     background: linear-gradient(to bottom, white 50%, lightblue 70% 100%);
+    clip-path: polygon(84% 23%, 80% 8%, 63% 6%, 53% 16%, 
+                       46% 10%, 38% 17%, 33% 6%, 6% 12%, 
+                       4% 30%, 12% 34%, 17% 46%, 10% 50%, 
+                       10% 61%, 26% 64%, 34% 77%, 53% 82%, 
+                       72% 71%, 70% 56%, 80% 48%, 93% 48%, 
+                       95% 38%, 90% 22%);
+}
 ```
+Mist heeft drie verschillende animaties. Elke wolk of mistwolk heeft telkens twee animaties. Óf ze gaan van links naar rechts, óf ze gaan van rechts naar links, daarnaast hebben ze allemaal een animatie waarin ze langzaam tevoorschijn komen en weer vervagen. Deze animaties worden in Javascript aan de wolken toegevoegd.
 ```js
+for (let i = 0; i < mistDampen; i++) {
+        //maak een nieuw div element voor elke mistwolk
+        const dampje = document.createElement('div');
+        // geef class aan elk div element
+        dampje.classList.add('dampje');
+
+        // laat verschillende wolken verschillende kanten op gaan
+        if (i % 2 !== 0) {
+            dampje.style.animation = 'left linear infinite, verschijnen linear infinite';
+        }
+        else {
+            dampje.style.animation = 'right linear infinite, verschijnen linear infinite';
+        }
+        
+        // willekeurige positie, animatie duratie, delay en opacity
+        dampje.style.left = `${Math.random() * 100}vw`;
+        dampje.style.animationDuration = `${Math.random() *  6 + 25}s`;
+        dampje.style.animationDelay = `${Math.random() * -10}s`;
+        dampje.style.height = `${Math.random() * 10 + 10}em`;
+        dampje.style.bottom = `${Math.random() * 20}%`
+
+        //voeg de mistwolk toe aan de mistcontainer
+        mist.appendChild(dampje);
+    }
 ```
 ##bloesem & Herfst blaadjes
 ```CSS
