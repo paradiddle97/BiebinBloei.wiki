@@ -15,5 +15,4 @@ De HTML bestaat voor elke animatie uit 1 body en 1 div. Deze body en div zijn de
 </body>
 <script src="./regen.js"></script>
 </html>
-}
 ```
