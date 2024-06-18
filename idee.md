@@ -1,4 +1,4 @@
-# Het Overkoepelende Idee
+# Het Concept
 
 Na de debriefing zijn we samen gaan zitten om ideeën uit te werken. Al snel kwam er op tafel om het originele design (dat de studenten van Front-end Design and Development hebben gemaakt) anderen kleuren te geven die passen bij de seizoenen. Daarnaast wilde Mariska heel graag animaties die bij de seizoenen passen. Hiervoor bedachten we dit niet aan de seizoenen te koppelen maar aan het huidige weer.
 
