@@ -66,7 +66,24 @@ document.addEventListener('DOMContentLoaded', () => {
 ```
 # Uitleg andere animaties
 ## sneeuw
+De sneeuw animatie is hetzelfde als de regen, alleen is de styling van elk vlokje net anders. Ook is het tempo veel lager dan bij de regen. Dat wordt in de Javascript bepaald. 
 ```CSS
+.vlok {
+    position: absolute;
+    bottom: 100%;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: fall linear infinite;
+}
+```
+```Javascript
+vlok.style.left = `${Math.random() * 100}vw`;
+vlok.style.animationDuration = `${Math.random() *  5 + 2}s`;
+vlok.style.animationDelay = `${Math.random() * 3}s`;
+vlok.style.opacity = `${Math.random() * 1}`;
 ```
 ## hagel
 ```CSS
