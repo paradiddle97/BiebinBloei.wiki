@@ -64,6 +64,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 ```
-# Uitleg per animatie
+# Uitleg andere animaties
+## sneeuw
+```CSS
+```
+## hagel
+```CSS
+```
+## mist & wolken
+```html
+```
+```CSS
+```
+```js
+```
+##bloesem & Herfst blaadjes
+```CSS
+```
+```js
+```
 
-## 
