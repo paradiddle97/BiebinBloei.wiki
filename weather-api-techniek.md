@@ -92,5 +92,7 @@ const druppels = style.getPropertyValue('--amount') * 15;
 background-image: linear-gradient(to bottom, hsl(231, 1%, var(--cloud)) 50%, hsl(231, 1%, 21%) 70%);
 ```
 
-
 ## Inladen van de thema's
+Het laden van de thema's wordt in de back-end gedaan a.d.h.v. een functie die in index.js wordt aangeroepen. Dit is een functie dat de code dat bij de huidige weersomstandigheid ophaalt en op basis daarvan een switch-case bevat waar er wordt gekeken naar de code. Als de code een match heeft, wordt er van het bijbehorende thema het path naar de bijbehorende CSS en JavaScript bestand als return value gezet. Hierdoor beschikt index.js over het path naar de bestanden die aan de client-side moeten worden ingeladen om het juiste thema te tonen. Bijvoorbeeld, als de code van de huidige weersomstandigheid 1003 (bewolkt) is, zal het bijbehorende CSS en JavaScript bestand met de bewolking worden meegestuurd naar de client.
+
+Op één weersomstandigheid na is de werking precies hetzelfde. Voor een zonnige weersomstandigheid wordt eerst nog gekeken naar het huidige seizoen en op basis daarvan wordt een thema's ingeladen, zoals met de bloesemblaadjes en herfstblaadjes.
