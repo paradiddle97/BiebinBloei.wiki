@@ -1,6 +1,9 @@
 De Weather API is afkomstig van weatherapi.com. Dit is een site dat real-time informatie weergeeft over het weer van een vooraf gespecificeerde locatie. Als locatie is de lengtegraad en breedtegraad van de locatie van Buurtcampus-Oost gespecificeerd. Voor de API is een token nodig, dat kan worden verkregen door een account aan te maken op de website. Er kan gebruik worden gemaakt van de gratis versie, waarmee 1 miljoen verzoeken per maand kunnen worden gestuurd naar de website. Mocht er meer nodig zijn, zijn er ook betaalde versies waarmee meer verzoeken kunnen worden verstuurd naar de website, maar de functionaliteit die wordt gebruikt in dit project komt voor in zowel de gratis als de betaalde versie.
 
-## Werking
+## Waarom?
+De Weather API wordt gebruikt om bepaalde thema's op de site te kunnen gebruiken. De reden hierachter is om de website een nog levendigere uitstraling te geven dan wat is bereikt met de seizoens thema's. De thema's die o.a. gebruikt worden zijn weersomstandigheden, zoals regen, wolken en mist. Maar er zijn ook seizoensgebonden thema's die zichtbaar zijn wanneer er een gespecificeerde weersomstandigheid plaats vind. Er is gekozen om de meest neutrale weersomstandigheid hiervoor te gebruiken, namelijk zonnig. Als het lente is, is er te zien dat de bloesem blaadjes naar beneden vallen en wanneer het herfst is zullen er herfstblaadjes naar beneden vallen, als het zonnig is.
+
+## Opgehaalde data
 A.d.h.v. een back-end script kunnen er verzoeken naar de API worden verstuurd op basis van een URL waarin de API-key, lengtegraad en breedtegraad in staan vermeld. Dit wordt gefetched en het resultaat is een data-object dat kan worden omgezet naar een JSON-object. Dit object ziet er als volgt uit:
 
 ```jsx
@@ -62,3 +65,32 @@ A.d.h.v. een back-end script kunnen er verzoeken naar de API worden verstuurd op
   }
 }
 ```
+
+Zoals te zien is, is er een hoop informatie dat gebruikt kan worden. Voor nu wordt nog alleen de code van het huidige weersomstandigheid, het percentage van de bewolking en de hoeveelheid neerslag direct gebruikt voor de thema's. Maar de UV-index, windsnelheid en temperatuur zouden ook nog op een één of andere manier verwerkt kunnen worden in de thema's. Zo kan de snelheid waarop de wolken over het scherm bewegen worden bepaald door de windsnelheid of kan een omlijning van plaatjes oplichten op basis van hoe hoog de UV-index is.
+
+## Verwerken van de data
+Om de data te kunnen gebruiken in de thema's is er een manier bedacht om het vanuit de back-end naar de front-end te krijgen. Hiervoor zijn CSS-root waardes gebruikt. Zo kan de hoeveelheid neerslag of het percentage van de bewolking als root-waarde meegestuurd worden naar de renderer, zodat deze in de CSS-stylesheet belandt. Vanuit de stylesheet kunnen deze waardes weer worden gebruikt in een andere CSS-stylesheet of client-side JavaScript scripts. De root waardes worden ingesteld door de waardes aan LiquidJS mee te geven, die vervolgens a.d.h.v. het volgende stuk code ervoor zorgt dat de gegenereerde HTML de variabele waardes bevat
+```html
+{% block head %}
+  <style>
+    :root {
+        --amount: {{ amount }};
+        --cloud: {{ cloud }}
+    }
+  </style>
+{% endblock %}
+```
+
+De root waarde "--amount" wordt gebruikt voor de hoeveelheid neerslag en "--cloud" voor het percentage van de bewolking. "--amount" kan worden gebruikt a.d.h.v. het volgende stuk code in JavaScript:
+
+```jsx
+var style = getComputedStyle(document.body)
+const druppels = style.getPropertyValue('--amount') * 15;
+```
+"--cloud" kan worden gebruikt a.d.h.v. het volgende stuk code in CSS:
+```css
+background-image: linear-gradient(to bottom, hsl(231, 1%, var(--cloud)) 50%, hsl(231, 1%, 21%) 70%);
+```
+
+
+## Inladen van de thema's
