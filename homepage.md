@@ -449,3 +449,44 @@ Op de hoofdpagina is een sectie te vinden met daarin geplande bijeenkomsten, zoa
     }
 }
 ```
+
+## Partners
+Op de hoofdpagina is een sectie waarin de partners van Buurtcampus-Oost staan toegelicht. De partners hebben ook een logo die in de footer te vinden is i.p.v. in de sectie van de partners. 
+
+![partners](https://github.com/N13L5A97/BiebinBloei/assets/159013968/acc48143-7bdb-4074-b766-87226b1e85eb)
+
+### Partners - CSS
+```css
+.partners {
+    padding: var(--v-padding-large) var(--h-padding-large);
+    background-color: var(--primary-color);
+    height: auto;
+    justify-content: center;
+
+    background-image: var(--leaf-pattern);
+    background-repeat: repeat;
+    background-size: 20%;
+    background-blend-mode: soft-light;
+    background-attachment: fixed;
+}
+
+.partners{
+    color: white;
+}
+
+.partners > div {
+    margin-top: var(--margin-small);
+    display: flex;
+    width: min-content;
+    padding: 1rem;
+    background-color: var(--tertiary-color);
+    border-radius: 17px;
+    gap: 1rem;
+    align-items: center;
+}
+
+.partners > div svg {
+    height: 5rem;
+    fill: var(--quaternary-color);
+}
+```
