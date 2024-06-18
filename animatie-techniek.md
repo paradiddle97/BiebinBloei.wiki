@@ -185,9 +185,110 @@ for (let i = 0; i < mistDampen; i++) {
         mist.appendChild(dampje);
     }
 ```
-##bloesem & Herfst blaadjes
+##bloesem & Herfstblaadjes
+De bloesem en de herfstblaadjes worden hetzelfde gemaakt. Het enige verschil is de vorm van het blaadje en de kleur. Er zijn twee animaties voor de blaadjes. Wanneer de blaadjes een bepaalde snelheid hebben die té hoog is om de blaadjes natuurlijk te laten vallen met de originele animatie, dan wordt er met Javascript een andere animatie aan de blaadjes gegeven. 
 ```CSS
-```
-```js
-```
+.blaadje {
+    --randomRotation: 0;
+    position: absolute;
+    bottom: 100%;
+    width: 30px;
+    height: 20px;
+    background-image: var(--bladKleur);
+    clip-path: var(--bladVorm);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: dwarrelen ease-in-out infinite;
+}
 
+/* vallen van de bloesem */
+
+@keyframes dwarrelen {
+    0%{
+        transform: translateY(0vh) translateX(2em) rotateX(0turn) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+    10%{
+        transform: translateY(10vh) translateX(-2em) rotateX(1turn) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+    20%{
+        transform: translateY(20vh) translateX(2em) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+    30%{
+        transform: translateY(30vh) translateX(-2em);
+        animation-timing-function: var(--timingFunction) var(--randomRotation);
+    }
+    40%{
+        transform: translateY(40vh) translateX(2em) rotateX(1turn) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+    50%{
+        transform: translateY(50vh) translateX(-2em) rotateX(3turn);
+        animation-timing-function: var(--timingFunction);
+    }
+    60%{
+        transform: translateY(60vh) translateX(2em) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+    70%{
+        transform: translateY(70vh) translateX(-2em) rotateX(2turn);
+        animation-timing-function: var(--timingFunction);
+    }
+    80%{
+        transform: translateY(80vh) translateX(2em) rotateX(2turn) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+    90%{
+        transform: translateY(90vh) translateX(-2em);
+        animation-timing-function: var(--timingFunction);
+    }
+    100%{
+        transform: translateY(100vh) translateX(2em) rotateX(4turn) var(--randomRotation);
+        animation-timing-function: var(--timingFunction);
+    }
+}
+
+@keyframes dwarrelRecht{
+    0%{
+        transform: translateY(0vh) translateX(2em) rotateX(0turn);
+        animation-timing-function: var(--timingFunction);
+    }
+    100%{
+        transform: translateY(100vh) translateX(-2em) rotateX(4turn);
+    }
+}
+```
+In Javasctipt wordt er met een if statement bepaald welke animatie er gegeven wordt aan de vallende blaadjes. het willekeurig rond draaien van de blaadjes is bepaald doormiddel van een custom property. Deze wordt ook met Javascript gegeven aan de blaadjes, omdat hij dan gebruikt kan worden in de animatie. 
+```js
+for (let i = 0; i < bloesemBlaadjes; i++) {
+        //maak een nieuw div element voor elk blaadje
+        const blaadje = document.createElement('div');
+        // maak een duration variabele aan zodat ik een if statement kan maken op basis van de duration
+        const duration = Math.floor(Math.random() * 15 + 3);
+        // maak een randomDegree variabele aan om dit toe te kunnen voegen aan een property
+        const randomDegree = Math.floor(Math.random() * 361);
+        
+        blaadje.classList.add('blaadje');
+
+        // willekeurige positie, animatie duratie, de delay en opacity
+        blaadje.style.left = `${Math.random() * 100}vw`;
+        blaadje.style.animationDuration = `${duration}s`;
+        blaadje.style.animationDelay = `${Math.random() * 3}s`;
+        blaadje.style.opacity = `${Math.random() * 1}`;
+
+        // zet de --randomRotation property in de css
+        blaadje.style.setProperty('--randomRotation', `rotate(${randomDegree}deg)`);
+
+        // if statement zodat snellere blaadjes een andere animatie krijgen dan langzame blaajdes
+        if (duration < 7) {
+            blaadje.style.animationName = 'dwarrelRecht';
+          } else {
+            blaadje.style.animationName = 'dwarrelen';
+          }
+        
+        //voeg de regendruppel toe aan de regencontainer
+        bloesem.appendChild(blaadje);
+    }
+```
