@@ -65,3 +65,5 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 ```
 # Uitleg per animatie
+
+## 
