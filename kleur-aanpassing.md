@@ -14,7 +14,7 @@ Om het kleurcontrast te testen hebben wij gebruik gemaakt van whocanuse.com. Op 
 In het design van FDND zit een sectie die over de buurtcampus gaat. Nadat alle kleuren van de pagina gecontroleerd waren was de conclusie dat de highlighted heading tekst van deze sectie niet voldeden aan de vereisten van de WCAG. Hierdoor moest er een wijziging komen of in kleur of in design. De keuze is gevallen om het design ligt aan te passen, om alsnog het woord een highlight te kunnen geven. 
 
 In het eerste voorbeeld kun je zien dat de leesbaarheid van het woord Oost heel slecht is. 
-<img width="428" alt="Scherm­afbeelding 2024-06-18 om 11 14 59" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/b93df46c-8ae4-47a4-8192-020a0957fbea">
+<img width="534" alt="Scherm­afbeelding 2024-06-18 om 11 14 59" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/b93df46c-8ae4-47a4-8192-020a0957fbea">
 
 Om de toegankelijkheid, leesbaarheid en het design te verbeteren heeft het woord Oost een achtergrondkleur gekregen, zo heeft het woord alsnog een highlight en is het ook goed leesbaar.
 <img width="534" alt="Scherm­afbeelding 2024-06-18 om 11 15 47" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/120ff26f-eb4a-4560-ac5b-8e30439e0d0c">
