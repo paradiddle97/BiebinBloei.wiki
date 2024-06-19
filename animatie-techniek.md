@@ -292,3 +292,31 @@ for (let i = 0; i < bloesemBlaadjes; i++) {
         bloesem.appendChild(blaadje);
     }
 ```
+
+# Implementatie v/d animaties
+Voor de implementatie van de animaties op de website is een kleine aanpassing gedaan aan het CSS-bestand en JavaScript script voor elke animatie. Er wordt namelijk geen gebruik meer gemaakt van het aparte HTML bestand en is er geen vaste DIV meer waar de elementen voor de animatie aan worden toegevoegd. Hierdoor is er in het JavaScript script het volgende stuk code worden toegevoegd:
+
+```jsx
+const body = document.querySelector('body'); // regen div pakken
+const regen = document.createElement('div')
+regen.classList.add('regen')
+
+...
+rest van het script.
+...
+
+body.appendChild(regen)
+
+```
+
+Ook in de CSS-stylesheet zijn er aanpassingen geweest. Zo wordt de styling op de body weggehaald en wordt er volgende styling op de class gezet van de bijbehorende animatie:
+
+```css
+position: absolute;
+top: 0%;
+left: -5%;
+width: 140vw;
+height: 100vh;
+z-index: 1000;
+pointer-events: none;
+```
