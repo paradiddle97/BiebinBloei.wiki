@@ -1,14 +1,14 @@
 # HTML / CSS 
 
-Voor het bouwen van de pagina's gebruiken we liquid.js. Hierin kun je een layout, components en partials bouwen en deze hergebruiken. Ook de css hebben we samengevoegd in een globaal bestand zodat het overzichtelijk blijft en alles makkelijk aan te passen is. 
+Voor het bouwen van de pagina's wordt er gebruik gemaakt van LiquidJS. LiquidJS is een template language dat volledig werkt op JavaScript. Hierin is het mogelijk om een layout, components en partials te bouwen en te herbruiken. Ook de CSS is samengevoegd in een globaal bestand zodat het overzichtelijk blijft en alles makkelijk aan te passen is. 
 
 ## Layout
 
-In de layout folder zit 1 bestand met base.liquid. Dit is de standaard layout die we gebruiken in onze website. Hierin staat de head tag waarin de stylesheets worden geladen, de titel van de website en de titel van de pagina wanneer je naar een andere pagina gaat en een extra style element die we nodig hebben voor de seizoenen animaties. 
+In de layout folder zit één bestand, namelijk base.liquid. Dit is de standaard layout dat gebruikt wordt in de website. Hierin staat de head tag waarin de stylesheets worden geladen, de titel van de website, de titel van de pagina wanneer er naar een andere pagina wordt genavigeerd en een extra style element dat nodig is voor de seizoenen animaties. 
 
-In de body tag importeren we de header, footer en script partial. Deze worden namelijk op alle pagina's het zelfde en staan in een losse map om deze makkelijk aan te passen.  
+In de body tag wordt de header, footer en script partial geïmporteerd. Deze worden namelijk op alle pagina's hetzelfde en staan in een losse map om deze makkelijk aan te passen.  
 
-In de main tag zie je {% block content %}{% endblock %} staan. Dit geeft aan dat hier content in kan komen te staan. Later gaan we hierin content toevoegen per specifieke pagina.
+In de main tag staat {% block content %}{% endblock %}. Dit geeft aan dat hier content in kan komen te staan. Dit block element wordt gebruikt om een plek te specificeren waar data uit een view-template in kan worden gezet.
 
 ```html
 <html lang="nl-NL">
@@ -22,6 +22,7 @@ In de main tag zie je {% block content %}{% endblock %} staan. Dit geeft aan dat
         <style>
             :root {
                 --amount: {{ amount }}
+                --cloud: {{ cloud }}
             }
         </style>
 
@@ -46,11 +47,11 @@ In de main tag zie je {% block content %}{% endblock %} staan. Dit geeft aan dat
 
 ## Partials
 
-Partials zijn grote onderdelen die vaker terug komen op de website. Door er een partial van te maken hoef je er dus maar 1 te maken en vervolgens alleen maar te importeren waar je hem nodig hebt.
+Partials zijn grote onderdelen die vaker terug komen op de website. Door een partial te maken van een veelvoorkomend onderdeel hoeft deze één keer te worden gemaakt en kan dit op andere liquid-templates worden geïmporteerd waar nodig is. 
 
 ### Header
 
-De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook nog alle andere links aan de andere kant van de header. Eigenlijk een doorsnee header die je normaal ook ziet. Hieronder zie je hoe de header is opgebouwd in code. In het begin van de site is de header nog transparant aangezien dat mooier is naar mate de gebruiker naar beneden scrolt krijgt de header een background-color dit om de leesbaarheid van de links te garanderen. 
+De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook nog alle andere links aan de andere kant van de header. Hieronder staan twee voorbeelden van hoe de header eruit ziet, gevolgd door de code dat voor de header is gebruikt. Bovenaan de website is de header nog transparant en wanneer de gebruiker naar beneden scrolled, krijgt de header een background-color. Dit, om de leesbaarheid van de links te garanderen. 
 
 <img width="1785" alt="Scherm­afbeelding 2024-06-17 om 22 42 23" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/460e2a39-7ddd-4137-9e44-250e0956e750">
 <img width="1786" alt="Scherm­afbeelding 2024-06-17 om 22 44 26" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/f5bd377e-c4f9-4977-a4dc-306aa4dcd5ce">
@@ -79,10 +80,8 @@ De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook n
     </nav>
   </header>
 ```
-*Hamburger menu*
-Deze header heeft daarbij nog meerdere functies. Een daarvan is ook heel gebruikelijk en is bedoeld voor de responsiveness van de website. Dat is namelijk dat bij een bepaalde breedte de links verdwijnen en terecht komen in een Hamburger menu.
-
-Hoe dit in zijn werking gaat is als volgt. In de header zit een nav met daarin een lijst van linkjes. Wanneer het scherm een bepaalde breedte heeft wordt de nav buiten het scherm verplaats. Aangezien er ook styling op de header staat blijft er dus een balk staan. Ook komt er tegelijkertijd een button tevoorschijn, het hamburger icoontje. Als er op het hamburger icoontje wordt gedrukt wordt er een classlist op de nav gezet waardoor deze weer in beeld verschijnt. 
+#### Hamburger menu
+Voor de responsiveness van de header wordt de navigatiebalk omgezet naar een hamburger menu wanneer het scherm te smal wordt. Bij een bepaalde breedte verwijdenen de links en komen deze terecht in een hamburger menu. Hiervoor is de navigatiebalk niet dubbel geschreven, maar wordt de positie van de links verplaatst naar de hamburger menu. Wanneer het scherm te smal wordt, komt er in de header een icoon te staan voor het hamburger menu. Wanneer er op dit icoon wordt gedrukt, wordt er een classlist op de navigatiebalk gezet, waardoor de links uit de navigatiebalk zichtbaar zijn in het hamburger menu.
 
 ```javascript
 // Open/close hamburgermenu
@@ -101,8 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <img width="705" alt="Scherm­afbeelding 2024-06-17 om 22 45 39" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/8fc9556d-3ba2-45ee-b685-1c9a9b408072">
 
-*Hide on scroll*
-Ook hebben wij bedacht dat wanneer de gebruiker naar beneden scrolt de header uit beeld verdwijnt. Als iemand toch bezig is om de site te bekijken heeft de gebruiker niet perse direct de navigatie nodig. Zo heeft de gebruiker de volledige hoogte van het scherm om de site te bekijken. Wanneer de gebruiker weer naar boven scrolt komt de header weer in beeld.
+#### Hide on scroll
+De header verwijdt wanneer er naar beneden wordt gescrolled. De reden hierachter is dat het de content op de website hierdoor zichtbaarder wordt. Mocht een bezoeker toch naar een andere pagina willen navigeren via de navigatiebalk, hoeft de gebruiker niet helemaal naar boven te scrollen. Wanneer er naar boven wordt gescrolled, zal de header weer in beeld komen en kan er gebruik worden gemaakt van de navigatiebalk.
 
 ```javascript
 // Show/hide header on scroll
@@ -128,22 +127,23 @@ if (isReduced === false) {
 }
 ```
 
-
 ### Footer
+De footer is opgebouwd uit twee divs, waarvan het eerste div de tekstuele content bevat op basis van drie verschillende articles en het tweede div 
 
 Hieronder zie je dat de footer is opgebouwd uit 3 articles met daarin data van de website. Deze wordt in de backend meegestuurd. Ook deze is op elke pagina hetzelfde en deze kunnen we dus importeren als een partial op elke webpagina.
 
 ```html
 <footer>
+  <div>
   <article>
     <h3>Adres</h3>
-    <p>
+    <p class="notranslate">
       {{ footerData.adres.name }}
     </p>
-    <p>
+    <p class="notranslate">
       {{ footerData.adres.street }}
     </p>
-    <p>
+    <p class="notranslate">
       {{ footerData.adres.zip }} {{ footerData.adres.city }}
     </p>
   </article>
@@ -151,32 +151,38 @@ Hieronder zie je dat de footer is opgebouwd uit 3 articles met daarin data van d
     <h3>Samenwerken</h3>
     <p>
       {{ footerData.samenwerken }}
-      <a href="mailto:{{ footerData.contact.email }}" > {{ footerData.contact.email }}</a>.
+      <a class="notranslate" href="mailto:{{ footerData.contact.email }}" > {{ footerData.contact.email }}</a>.
     </p>
   </article>
   <article>
     <h3>Contact</h3>
-    <p class="email">
-      📮
+    <p class="email notranslate">
       <a href="mailto:{{ footerData.contact.email }}"> {{ footerData.contact.email }} </a>
     </p>
-    <p class="tel">
-      ☎️
+    <p class="tel notranslate">
       <a href="tel:{{ footerData.contact.tel }}">{{ footerData.contact.tel }}</a>
     </p>
     <p>BTW {{ footerData.contact.btw }}</p>
   </article>
+  </div>
+  
+  <div>
+    Bieb in Bloei wordt mogelijk gemaakt door:
+    {% include "components/oba.liquid"%}
+    {% include "components/hva.liquid"%}
+  </div>
 </footer>
 ```
-<img width="1207" alt="footer section van Bieb in Bloei met adresgegevens, contact gegevens en een stukje tekst over samenwerken" src="https://github.com/N13L5A97/BiebinBloei/assets/112495196/376c168c-1ae2-4da7-b474-c781215946f0">
+
+![footer](https://github.com/N13L5A97/BiebinBloei/assets/159013968/60ee93f0-2a60-45b9-b6aa-6a5d62656839)
 
 ## Components
 
-Components kun je zien als kleine partials. Het zijn kleine onderdelen die ook vaker voor kunnen komen.
+[deze moet nog opnieuw] Components kun je zien als kleine partials. Het zijn kleine onderdelen die ook vaker voor kunnen komen.
 
 ### Button
 
-Een component die vaak voor komt op een website is een button. Het is handiger om deze maar 1 keer te maken en vervolgens de juiste data mee te laten sturen. Deze kan vervolgens hergebruikt worden in de hele website. In het geval voor Bieb in Bloei is het een link die gestyled is als een button, hierin wordt via de backend de juiste data naartoe gestuurd.
+De button is een link dat gestyled is als een button. De button is een onderdeel van de website dat redelijk vaak voor komt en elke button bevat hetzelfde design, maar niet dezelfde inhoud. Hierdoor is het handig om deze één keer te maken en de inhoud van de button dynamisch te maken door de inhoud a.d.h.v. Liquid in te laden.
 
 ```html
 <a 
@@ -193,7 +199,7 @@ Een component die vaak voor komt op een website is een button. Het is handiger o
 
 ### Scripts
 
-Scripts in de front-end kunnen voor chaos zorgen in de layout. Daarom is het handig om dit in een component te zetten. Deze kunnen vervolgens in de layout worden geïmporteerd. 
+Voor de website worden verschillende scripts gebruikt die op elke pagina voor komen. In principe zou dit in één scripts kunnen, maar voor het overzicht en om ervoor te zorgen dat, als er in het script een fout ontstaat, niet heel het script ermee stopt, is dit opgesplitst in delen. Maar omdat dit veel scripts zijn geworden, kan dit de HTML-layout van base.liquid onoverzichtelijker en onnodig lang maken. Hierom is ervoor gekozen om alle scripts in een component te zetten.
 
 ```html
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
@@ -206,9 +212,19 @@ Scripts in de front-end kunnen voor chaos zorgen in de layout. Daarom is het han
 <script type="text/javascript" src="/js/sun-moon-hover.js"></script>
 <script type="text/javascript" src={{ weatherScript }}></script>
 ```
+
+### Stekjes-card
+
+
+### SVGs
+
+
+### Harry
+
+
 ## Global CSS
 
-Om de chaos te beperken is het handig om een global css te hebben om alle globale styling in te zetten en css van andere componenten en partials in te importeren. Dit is makkelijk als er losse onderdelen aangepast moeten worden. Die kunnen op deze manier makkelijk terug gevonden worden. Bovenin worden alle losse bestanden geïmporteerd en daaronder de fonts.
+Om de CSS overzichtelijker te maken is ervoor gekozen om één globaal CSS-bestand te hebben waarin de verschillende losse onderdelen en fonts worden geïmporteerd en de waardes die op elke pagina hetzelfde moeten zijn staan gespecificeerd in global.css.
 
 
 ```css
@@ -249,7 +265,7 @@ Om de chaos te beperken is het handig om een global css te hebben om alle global
 }
 ```
 
-Het is handig om variabelen te gebruiken voor terugkerende waardes, zo kunnen deze makkelijk op een overzichtelijke plek worden aangepast. 
+Voor de terugkerende waardes worden variabelen gebruikt, zodat de styling van bepaalde elementen en onderdelen in één keer kunnen worden aangepast. Hierdoor hoeft dit niet voor elk element en onderdeel apart te worden aangepast.
 
 ```css
 :root {
@@ -319,7 +335,7 @@ Het is handig om variabelen te gebruiken voor terugkerende waardes, zo kunnen de
 }
 ```
 
-In het global.css wordt voornamelijk styling geplaatst die voor elke pagina van toepassing is. In dit geval  gaat dat vooral om headings, kleuren, de main section en de body. Zo blijft een website consistent in zijn design.
+Zoals is benoemd staat in global.css ook de styling van onderdelen en elementen die voor elke pagina van toepassing zijn. Dit gaat vooral om heading, kleuren, de main section en de body. Zo blijft de website consistent in het design.
 
 ```css
 html{
