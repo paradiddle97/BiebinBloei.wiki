@@ -18,7 +18,7 @@ Sneeuw is makkelijk cartoonachtig te maken en nog steeds realistisch te laten vo
 
 De hagel gaat sneller dan sneeuw en stuitert een stukje wanneer de hagel de bodem van het scherm bereikt. Deze animatie is te zien wanneer het hagelt.
 
-![hagel](https://github.com/N13L5A97/BiebinBloei/assets/159013968/90348179-37f0-4593-9398-0533b0c1f07f)
+![hagel 1](https://github.com/N13L5A97/BiebinBloei/assets/159013968/657b41bb-b34c-4e37-aa4d-dbcc1c898b70)
 
 De mist is realistisch. Langzaam komen er mistwolken op en verdwijnen ze weer. De mist gaat van link naar rechts en andersom. Het is mogelijk om hier een cartoon versie van te maken. Dit is echter niet geïmplementeerd in de website. Deze animatie is te zien wanneer er mist is.
 
@@ -26,4 +26,4 @@ De mist is realistisch. Langzaam komen er mistwolken op en verdwijnen ze weer. D
 
 De wolken zijn hetzelfde als de mist animatie, alleen zijn de wolken naar boven verplaatst, zijn ze dunner en zijn ze minder vervaagd, zodat ze nog wat vorm hebben, omdat wolken toch meer vorm lijken te hebben dan mist. Deze animatie is te zien wanneer het bewolkt is. 
 
-![wolk](https://github.com/N13L5A97/BiebinBloei/assets/159013968/3b16cd64-3c73-4dee-8bdc-c5554fa9c85a)
+![wolk 1](https://github.com/N13L5A97/BiebinBloei/assets/159013968/6c1bcf10-f85a-4f96-8936-6306e4093e89)
