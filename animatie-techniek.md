@@ -123,7 +123,7 @@ De hagel animatie is kleiner dan de sneeuw, gaat vrij snel naar beneden en de an
 }
 ```
 ## Mist & wolken
-Voor de mist en wolken animatie is er een SVG filter aan de html toegevoegd om het effect te kunnen creëren die nodig is om een realistische wolk te maken.
+Voor de mist en wolken animatie is een SVG filter aan de html toegevoegd om het effect te kunnen creëren die nodig is om een realistische wolk te maken.
 ```html
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" version="1.1">
