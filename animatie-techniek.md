@@ -260,7 +260,7 @@ De bloesem en de herfstblaadjes worden hetzelfde gemaakt. Het enige verschil is 
     }
 }
 ```
-In Javasctipt wordt er met een if statement bepaald welke animatie er gegeven wordt aan de vallende blaadjes. het willekeurig rond draaien van de blaadjes is bepaald doormiddel van een custom property. Deze wordt ook met Javascript gegeven aan de blaadjes, omdat hij dan gebruikt kan worden in de animatie. 
+In Javasctipt wordt er met een if statement bepaald welke animatie er gegeven wordt aan de vallende blaadjes. Het willekeurig rond draaien van de blaadjes is bepaald doormiddel van een custom property. Deze wordt ook met Javascript gegeven aan de blaadjes, omdat hij dan gebruikt kan worden in de animatie. 
 ```js
 for (let i = 0; i < bloesemBlaadjes; i++) {
         //maak een nieuw div element voor elk blaadje
