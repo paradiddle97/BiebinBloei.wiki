@@ -10,10 +10,11 @@ De animatie van de herfstblaadjes is hetzelfde als de bloesemblaadjes, alleen he
 
 Aangezien heel veel druppels die naar beneden vallen op het scherm té veel afleid wanneer je een cartoonachtige stijl gebruikt, is het ontwerp simpel en realistisch geworden. De hoeveelheid regen verschilt per bui. Dit wordt bepaald door de weer API. Deze animatie is te te zien wanneer het regent.
 
-![snee](https://github.com/N13L5A97/BiebinBloei/assets/159013968/2e9af5ea-70a6-4b55-ae33-2932816fbcfc)
+![regen](https://github.com/N13L5A97/BiebinBloei/assets/159013968/49f708be-b890-4cf7-893a-28bdea080265)
 
 Sneeuw is makkelijk cartoonachtig te maken en nog steeds realistisch te laten voelen. De sneeuw valt langzaam naar beneden en de doorzichtigheid wordt willekeurig bepaald. Deze animatie is te te zien wanneer het sneeuwt.
-![sneeuw](https://github.com/N13L5A97/BiebinBloei/assets/43071011/e88443a2-8424-4829-9b08-da744d8c17de)
+
+![snee](https://github.com/N13L5A97/BiebinBloei/assets/159013968/2e9af5ea-70a6-4b55-ae33-2932816fbcfc)
 
 De hagel gaat sneller dan sneeuw en stuitert een stukje wanneer de hagel de bodem van het scherm bereikt. Deze animatie is te zien wanneer het hagelt.
 
