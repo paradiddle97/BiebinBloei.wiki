@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 ```
 # Uitleg andere animaties
-## sneeuw
+## Sneeuw
 De sneeuw animatie is hetzelfde als de regen, alleen is de styling van elk vlokje net anders. Ook is het tempo veel lager dan bij de regen. Dit wordt in Javascript bepaald. 
 ```CSS
 .vlok {
@@ -85,8 +85,8 @@ vlok.style.animationDuration = `${Math.random() *  5 + 2}s`;
 vlok.style.animationDelay = `${Math.random() * 3}s`;
 vlok.style.opacity = `${Math.random() * 1}`;
 ```
-## hagel
-De hagel animatie os kleiner dan de sneeuw, gaat vrij snel naar beneden en de animatie is zodanig aangepast dat de hagel nog een stukje na stuitert. Ook hier worden de willekeurige attributen bepaald door Javascript. 
+## Hagel
+De hagel animatie is kleiner dan de sneeuw, gaat vrij snel naar beneden en de animatie is zodanig aangepast dat de hagel nog een stukje na stuitert. Ook hier worden de willekeurige attributen bepaald door Javascript. 
 ```CSS
 .druppelHagel {
     position: absolute;
@@ -122,7 +122,7 @@ De hagel animatie os kleiner dan de sneeuw, gaat vrij snel naar beneden en de an
     }
 }
 ```
-## mist & wolken
+## Mist & wolken
 Voor de mist en wolken animatie is er een SVG filter aan de html toegevoegd om het effect te kunnen creëren die nodig is om een realistische wolk te maken.
 ```html
 <body>
@@ -185,7 +185,7 @@ for (let i = 0; i < mistDampen; i++) {
         mist.appendChild(dampje);
     }
 ```
-##bloesem & Herfstblaadjes
+## Bloesem & herfstblaadjes
 De bloesem en de herfstblaadjes worden hetzelfde gemaakt. Het enige verschil is de vorm van het blaadje en de kleur. Er zijn twee animaties voor de blaadjes. Wanneer de blaadjes een bepaalde snelheid hebben die té hoog is om de blaadjes natuurlijk te laten vallen met de originele animatie, dan wordt er met Javascript een andere animatie aan de blaadjes gegeven. 
 ```CSS
 .blaadje {
