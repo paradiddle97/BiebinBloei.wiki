@@ -1,4 +1,5 @@
 # Opzetten van de App (website)
+## Installatie
 
 Voor het opzetten van de nodeserver moet het volgende commando worden uitgevoerd:
 ```sh
@@ -21,8 +22,6 @@ Door dit commando uit te voeren worden alle benodigde/vereiste packages voor de 
 - url
     - ff
 
-
-
 Na de installatie kunnen de packages gebruikt worden in het script index.js, vanuit waar de nodeserver wordt opgestart a.d.h.v. het volgende commando:
 ```sh
 node index.js
@@ -30,53 +29,9 @@ node index.js
 nodemon index.js
 ```
 
-## Installeren
-
-De node server kan worden opgezet door in het gedownloade folder het volgende commando uit te voeren:
-```sh
-npm install
-```
-
-Met dit commando worden alle benodigde packages die in het bestand packages.json als node_mobules geïnstalleerd.
-
-Om te beginnen moeten we tiny http installeren. Dit is een framework voor Node.js geschreven in TypeScript.  Dat doen we als volgt:
-
-```sh
-npm i -g @tinyhttp/cli
-npm i @tinyhttp/app
-```
-
-Daarna kunnen we de basis app bouwen:
-
-```sh
-# Maak nieew project
-tinyhttp new basic bieb-in-bloei
-
-# Ga inn de project map
-cd bieb-in-bloei
-
-# Run your app
-node index.js
-```
-
-Liquid gaan we gebruiken als template engine. Dit maakt het bouwen van pagina's veel makkelijker dan met normale html. Om liquid te installeren moeten we het volgende in de terminal typen:
-
-```sh
-npm install --save liquidjs
-```
-
-We hebben nog een aantal andere dependencies nodig die we moeten installeren. Dit gaat om een aantal scripts die ons helpen met het vinden van onze statische bestanden en om een programma dat .env bestanden kan lezen.
-
-```sh
-npm i dotenv
-npm i path
-npm i url
-npm i serve-static
-```
-
 ## Index.js Opzetten
 
-Boven in het bestand van onze index.js moeten we alles wat we nodig hebben nog even importeren
+Aan het begin van het bestand worden alle geïnstalleerde packages geïmporteerd, zoals hieronder te zien is.
 
 ```javascript
 import { App } from '@tinyhttp/app'
@@ -88,7 +43,13 @@ import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 ```
 
-Daaronder komt de volgende code. Dit zorgt er voor dat liquid en tiny http goed met elkaar communiceren, dat er wordt doorgeven waar de statische assets staan, hoe de index.js met contact kan maken met het .env bestand, hoe de render template werkt en op welke port de localhost moet staan.
+Het volgende stuk code is nodig voor de werking van de back-end server. Hierin staan de volgende dingen gecodeerd:
+- Inladen API token voor de Weather API.
+- Aanmaken LiquidJS app
+- Configureren van de statische bestanden voor de client.
+- Renderen van de template, dat wordt aangeroepen bij elke path.
+- Instellingen voor de app configureren, zoals het netwerkpoort waar de server naar luistert voor inkomende verzoeken, map voor de LiquidJS templates die kunnen worden gerenderd, welke engine er wordt gebruikt (LiquidJS).
+
 
 ```javascript
 const envFile = dotenv.config({path:'token.env'})
@@ -113,7 +74,7 @@ app
   .listen(8080, () => console.log(`Listening on http://localhost:8080`))
 ```
 
-Wanneer dit is gebeurd hoeven we alleen nog maar aan te geven welke pagina's er gerenderd moeten worden per url. Hier onder renderen we index.liquid wanneer iemand op de homepage komt. Hier zullen later nog nieuwe paden bij komen.
+Vervolgens hoeven nog alleen de beschikbare URL-paden te worden gespecificeerd. Voor elk path kunnen er diverse variaties bestaan, maar de basis, dat hieronder te zien is, blijft hetzelfde. Er wordt een path gespecificeerd a.d.h.v. "app.get", vanuit waar een request en response waarde is. Deze waardes bevatten een object met talloze informatie over een request of response. Om ervoor te zorgen dat het path werkend is, wordt het renderen van een template aangeroepen, met daarbij het path naar het bestand voor de pagina. Voor de hoofdpagina is het path "/" en het Liquid template heet index.liquid.
 
 ```javascript
 app.get('/', async (req, res) => {
@@ -123,14 +84,14 @@ app.get('/', async (req, res) => {
 
 ## Mappen Structuur
 
-Hier zie je hoe onze mappen structuur er uit ziet. 
+Hieronder is een afbeelding van hoe de mappen structuur eruit ziet:
 
 <img width="231" alt="mappen structuur van Bieb in Bloei" src="https://github.com/N13L5A97/BiebinBloei/assets/112495196/c79950eb-7f3d-469a-90dc-aa720b9845d2">
 
 
 ## Data Bestanden 
 
-Bieb in Bloei werkt met een CMS waarin allemaal data staat over stekjes en waarin de opdrachtgever content kan aanpassen. Om dat na te bootsen hebben we een JSON bestand gemaakt met alle data om die via de server mee te sturen naar de pagina's. Hiervoor hebben we een bestand aangemaakt in de map "scripts". Dit bestand hebben wij pageData.js genoemd. Dit zouden we kunnen doen in index.js, maar dit hebben we los getrokken van elkaar om het overzichtelijk te houden. In dit voorbeeld kun je zien hoe deze data wordt opgezet.
+Bieb in Bloei werkt met een CMS waarin allemaal data staat over stekjes en waarin de opdrachtgever content kan aanpassen. Om dat na te bootsen is een JavaScript bestand gemaakt met alle data, om die vervolgens via de server mee te sturen naar de pagina's. Het bestand bestaat uit meerdere JSON-objecten die zijn geëxporteerd en daardoor bruikbaar zijn in index.js. Dit bestand hebben wij pageData.js genoemd. Wanneer er gebruik zal worden gemaakt van data uit de CMS i.p.v. uit het JavaScript bestand, zal de site nog perfect functioneren. In het onderstaande voorbeeld is te zien hoe de data structuur is opgezet.
 
 ```javascript
 export const footerData = {
@@ -150,14 +111,13 @@ export const footerData = {
 };
 ```
 
-In dit voorbeeld zullen we de footer data gebruiken.
-Om deze data op te halen in de index.js schrijven we onder alle andere imports:
+Hieronder is een voorbeeld beschreven waarin duidelijk wordt gemaakt hoe de data kan worden gebruikt in een Liquid-template, beginnend bij het importeren van de data uit het JavaScript bestand:
 
 ```javascript
 import { footerData } from './scripts/pageData.js'
 ```
 
-Om deze data mee te sturen naar de pagina moeten we deze als volgt toevoegen aan de route:
+Om de data te kunnen gebruiken moet het worden meegestuurd naar de pagina door dit toe te voegen aan de route.
 
 ```javascript
 app.get('/', async (req, res) => {
@@ -167,4 +127,27 @@ app.get('/', async (req, res) => {
 });
 ```
 
-Dit kunnen we dus met alle data doen die de pagina nodig heeft.
+Tenslotte kan er op een Liquid pagina gebruik worden gemaakt van de data door de volgende structuur te hanteren:
+```html
+<article>
+    <h3>Adres</h3>
+    <p class="notranslate">
+      {{ footerData.adres.name }}
+    </p>
+    <p class="notranslate">
+      {{ footerData.adres.street }}
+    </p>
+    <p class="notranslate">
+      {{ footerData.adres.zip }} {{ footerData.adres.city }}
+    </p>
+  </article>
+  <article>
+    <h3>Samenwerken</h3>
+    <p>
+      {{ footerData.samenwerken }}
+      <a class="notranslate" href="mailto:{{ footerData.contact.email }}" > {{ footerData.contact.email }}</a>.
+    </p>
+  </article>
+```
+
+Op de plekken waar footerData te vinden is, komt dynamische data te staan. Op basis van de inhoud van het JSON-object in het JavaScript bestand veranderd de data in de footer. Het dynamisch maken van de inhoud op de pagina wordt gedaan d.m.v. "{{ [inhoud] }}". Dit werkt niet alleen met tekst, maar ook met source locaties van afbeeldingen of href-links.
