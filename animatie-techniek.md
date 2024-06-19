@@ -41,7 +41,7 @@ In de CSS wordt de body zo groot als het scherm gemaakt en de div zo groot als d
     }
 }
 ```
-In de Javascript wordt er een constante aangemaakt, die in dit geval bepaald wat de hoeveelheid regen is die nodig is. Deze constante is aan te passen in de weer API. Zo kan er voor gezorgd worden dat er weinig druppels te zien zijn wanneer het miezert en veel druppels te zien zijn wanneer het hard regent. Daarna wordt er voor de lengte van die constante voor elk nummer een div aangemaakt. Deze div krijgt dan de class, en dus de opmaak, uit de CSS. Daarna wordt de positie, de duur van de animatie, de animatie vertraging en de doorzichtigheid van het element willekeurig bepaald door een rekensom. Daarna wordt de div elke keer als de for-loop gedaan wordt aan de div in de html toegevoegd. 
+In de Javascript wordt er een variabele aangemaakt, met als waarde een getal naar keuze, die in dit geval bepaald wat de hoeveelheid regendruppels gaat zijn. Deze constante is aan te passen in de weer API. Zo kan er voor gezorgd worden dat er weinig druppels te zien zijn wanneer het miezert en veel druppels te zien zijn wanneer het hard regent. Als dat getal in de variabele 10 is, dan worden er 10 divjes aangemaakt. In de code die ik gebruikt heb voor de regenanimatie heb ik dit getal op 100 gezet en worden er dus 100 regendruppels aangemaakt. Deze div krijgt dan de class, en dus de opmaak, uit de CSS. Daarna wordt de positie, de duur van de animatie, de animatie vertraging en de doorzichtigheid van het element willekeurig bepaald door een rekensom. Daarna wordt de div elke keer als de for-loop gedaan wordt aan de div in de html toegevoegd. 
 ```JS
 document.addEventListener('DOMContentLoaded', () => {
     const regen = document.querySelector('.regen');
