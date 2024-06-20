@@ -46,9 +46,6 @@ In de main tag staat {% block content %}{% endblock %}. Dit geeft aan dat hier c
 ```
 
 ## Partials
-
-Partials zijn grote onderdelen die vaker terug komen op de website. Door een partial te maken van een veelvoorkomend onderdeel hoeft deze één keer te worden gemaakt en kan dit op andere liquid-templates worden geïmporteerd waar nodig is. 
-
 ### Header
 
 De header bestaat uit een logo die ook als link fungeert en daarnaast zijn ook nog alle andere links aan de andere kant van de header. Hieronder staan twee voorbeelden van hoe de header eruit ziet, gevolgd door de code dat voor de header is gebruikt. Bovenaan de website is de header nog transparant en wanneer de gebruiker naar beneden scrolled, krijgt de header een background-color. Dit, om de leesbaarheid van de links te garanderen. 
@@ -177,9 +174,6 @@ Hieronder zie je dat de footer is opgebouwd uit 3 articles met daarin data van d
 ![footer](https://github.com/N13L5A97/BiebinBloei/assets/159013968/60ee93f0-2a60-45b9-b6aa-6a5d62656839)
 
 ## Components
-
-[deze moet nog opnieuw] Components kun je zien als kleine partials. Het zijn kleine onderdelen die ook vaker voor kunnen komen.
-
 ### Button
 
 De button is een link dat gestyled is als een button. De button is een onderdeel van de website dat redelijk vaak voor komt en elke button bevat hetzelfde design, maar niet dezelfde inhoud. Hierdoor is het handig om deze één keer te maken en de inhoud van de button dynamisch te maken door de inhoud a.d.h.v. Liquid in te laden.
@@ -214,13 +208,33 @@ Voor de website worden verschillende scripts gebruikt die op elke pagina voor ko
 ```
 
 ### Stekjes-card
+Op de gehele website komen meerdere card voor met dezelfde design en styling. Hierdoor is het mogelijk om de card waar nodig is te hergebruiken. Om deze reden is dit tot een component omgezet.
 
+```html
+<article style="--background-image: url({{ stekje.image.src }})">
+  <a class="link-block stek-item" href="{{ stekje.button.url }}" aria-label="{{ stekje.button.aria }}">
+    <h4>{{ stekje.name }}</h4>
+    <div class="button">
+      <p>
+        {{ stekje.button.text }}
+      </p>
+      <svg
+        width="20"
+        height="21"
+        viewBox="0 0 20 21"
+        xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.5777 8.06697L4.84296 0.959223C2.84327 -0.15688 0.380859 1.28875 0.380859 3.57882V17.4712C0.380859 19.7354 2.79319 21.1835 4.79146 20.1189L17.5262 13.3342C19.622 12.2177 19.6512 9.22431 17.5777 8.06697Z" />
+      </svg>
+    </div>
+  </a>
+</article>
+```
 
 ### SVGs
-
+Er zijn twee SVG's die op de pagina's zelf komen te staan i.p.v. als background image in de CSS. Om de algemene HTML zelf schoon te houden, is ervoor gekozen om elke SVG in een aparte component te zetten.
 
 ### Harry
-
+Harry bestaat ook één SVG en is ook als aparte component neergezet.
 
 ## Global CSS
 
