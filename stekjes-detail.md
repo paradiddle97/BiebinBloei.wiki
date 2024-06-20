@@ -19,7 +19,11 @@ De verzorgingsinfo bestaat uit de moeilijkheidsgraad van het verzorgen van de pl
 
 <img width="860" alt="Scherm­afbeelding 2024-06-20 om 12 49 48" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/7455cd46-89d6-4d6c-bfff-c8e087e2b574">
 
-### Data
-
 ### Tips en Harry
+Harry de stekjes specialist staat tussen de twee secties in. Harry voorziet de mensen van tips om de planten te verzorgen aan de hand van het weer en het seizoen. Ook is Harry ook al te zien boven in de pagina. Wanneer de gebruiker klikt op Harry bovenin de pagina scrolt de pagina automatisch naar de tips toe. 
+
+<img width="250" alt="Scherm­afbeelding 2024-06-14 om 15 28 47" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/5be055ed-5f0c-4d70-a244-e8a6895803ee">
+<img width="600" alt="Scherm­afbeelding 2024-06-20 om 13 00 38" src="https://github.com/N13L5A97/BiebinBloei/assets/112852815/e2e047d8-b4b6-4683-b1ee-94f87225490c">
+
+
 Wil je meer weten over Harry klik dan [hier.](https://github.com/N13L5A97/BiebinBloei/wiki/Harry)
