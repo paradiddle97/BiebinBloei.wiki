@@ -5,8 +5,8 @@
 
 ## Concept
 * [💡 Het Idee](https://github.com/N13L5A97/BiebinBloei/wiki/idee)
-* [🌸 Seizoen Design](https://github.com/N13L5A97/BiebinBloei/wiki/seizoen-animaties)
-* [🌧️ Weer animaties](https://github.com/N13L5A97/BiebinBloei/wiki/weather-api)
+* [🌸 Seizoen Design](https://github.com/N13L5A97/BiebinBloei/wiki/seizoen-design)
+* [🌧️ Weer animaties](https://github.com/N13L5A97/BiebinBloei/wiki/weer-animaties)
 * [🪴 Harry](https://github.com/N13L5A97/BiebinBloei/wiki/harry)
 * [🍃 Page Transitions](https://github.com/N13L5A97/BiebinBloei/wiki/page-transitions)
 * [✅ Accessibility](https://github.com/N13L5A97/BiebinBloei/wiki/accessibility)
