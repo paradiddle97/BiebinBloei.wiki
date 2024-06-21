@@ -27,7 +27,7 @@
 * [🌱 Stekjes Detail](https://github.com/N13L5A97/BiebinBloei/wiki/stekjes-detail)
 * [✨ Animaties](https://github.com/N13L5A97/BiebinBloei/wiki/animatie-techniek)
 * [🌧️ Weather API](https://github.com/N13L5A97/BiebinBloei/wiki/weather-api-techniek)
-* [🍃 Page Transitions](https://github.com/N13L5A97/BiebinBloei/wiki/page-transitions-techniek)
+* [🍃 Page Transitions](https://github.com/N13L5A97/BiebinBloei/wiki/page-transition-techniek)
 * [✅ Accessibility Menu](https://github.com/N13L5A97/BiebinBloei/wiki/accessibility-menu)
 
 ## Bronnen
